@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace Pingpong
 {
-    public partial class Form1 : Form
+    public partial class Form1 : System.Windows.Forms.Form
     {
         // Game state variables
         int playerScore = 0;
@@ -31,11 +31,15 @@ namespace Pingpong
         public Form1()
         {
             InitializeComponent();
-            // Place paddles and ball correctly at start
-            ResetGame();
-            // Ensure timer is stopped until game starts
-            gameTimer.Enabled = false;
-            timeTimer.Enabled = false;
+            // Only run runtime initialization (setup, timers) when not in designer
+            if (System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Runtime)
+            {
+                // Place paddles and ball correctly at start
+                ResetGame();
+                // Ensure timers are stopped until game starts
+                gameTimer.Enabled = false;
+                timeTimer.Enabled = false;
+            }
         }
 
         private void ResetGame()
